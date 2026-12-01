@@ -1,7 +1,30 @@
 ---
 import "@fontsource-variable/nunito-sans";
 import "../styles/global.css";
-import { seo } from "../data/site";
+import { contact, fullName, seo, serviceAreas } from "../data/site";
+
+const url = new URL("/", seo.siteUrl).href;
+const image = new URL(seo.ogImage, seo.siteUrl).href;
+// Local-business markup so search engines can tie the site to the towns the broker covers.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: `${fullName} – realitní makléř`,
+  url,
+  image,
+  telephone: contact.phone,
+  email: contact.email,
+  parentOrganization: { "@type": "Organization", name: contact.company, url: contact.web },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: contact.office.street,
+    postalCode: contact.office.zip,
+    addressLocality: contact.office.city,
+    addressRegion: "Jihomoravský kraj",
+    addressCountry: "CZ",
+  },
+  areaServed: serviceAreas.map((name) => ({ "@type": "City", name })),
+};
 ---
 <!doctype html>
 <html lang="cs">
@@ -14,6 +37,10 @@ import { seo } from "../data/site";
   <meta property="og:title" content={seo.title} />
   <meta property="og:description" content={seo.description} />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={image} />
+  <link rel="canonical" href={url} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <meta property="og:locale" content={seo.locale} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <!-- Set before first paint so .reveal elements do not flash. -->

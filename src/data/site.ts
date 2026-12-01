@@ -62,8 +62,8 @@ export const contact: Contact = {
 export const fullName = `${contact.firstName} ${contact.lastName}`;
 
 export const brand = {
-  tagline: "OK REAL ESTATE · Brno",
-  eyebrow: "Realitní makléř · Brno a okolí",
+  tagline: "OK REAL ESTATE · Brno, Blansko, Boskovice",
+  eyebrow: "Realitní makléř · Brno, Blansko, Boskovice a okolí",
   highlights: ["Matterport 3D prohlídka", "Advokátní úschova", "Hypotéka přes OK HOLDING"],
   /**
    * Full-screen hero background under public/, ideally a wide landscape shot (min. 2400 px wide, WebP).
@@ -73,9 +73,15 @@ export const brand = {
   heroImage: "/hero.webp" as string | undefined,
 };
 
+/** Towns the broker covers; drives the copy, meta tags and the schema.org areaServed list. */
+export const serviceAreas = ["Brno", "Blansko", "Boskovice"];
+
 export const seo = {
-  title: `${fullName} – realitní makléř Brno`,
-  description: `${fullName}, realitní makléř OK REAL ESTATE v Brně. Prodej, koupě a pronájem nemovitostí včetně financování. Tel. ${contact.phone}.`,
+  /** Canonical origin; keep in sync with the custom domain on Cloudflare. */
+  siteUrl: "https://jansmejkalreality.cz",
+  title: `${fullName} – realitní makléř Brno, Blansko, Boskovice`,
+  description: `${fullName}, realitní makléř OK REAL ESTATE pro Brno, Blansko, Boskovice a okolí. Prodej, koupě a pronájem bytů, domů i pozemků, ocenění a hypotéka. Tel. ${contact.phone}.`,
+  ogImage: "/hero.webp",
   themeColor: "#050505",
   locale: "cs_CZ",
 };
@@ -92,7 +98,7 @@ export const paths: Path[] = [
     id: "koupe", tab: "Kupuji", formType: "koupi",
     headline: { pre: "Najdu vám", highlight: "bydlení", post: "a zařídím hypotéku" },
     lede: "Hledám podle vašeho zadání, prověřím list vlastnictví a vyjednám podmínky. Financování vyřešíme na stejném místě.",
-    sampleMessage: "Dobrý den, hledám rodinný dům v okolí Brna. Pomůžete mi s hledáním i hypotékou?",
+    sampleMessage: "Dobrý den, hledám rodinný dům na Blanensku. Pomůžete mi s hledáním i hypotékou?",
   },
   {
     id: "pronajem", tab: "Pronajímám", formType: "pronájem",
@@ -104,14 +110,14 @@ export const paths: Path[] = [
     id: "oceneni", tab: "Chci ocenění", formType: "ocenění",
     headline: { pre: "Kolik stojí", highlight: "vaše nemovitost", post: "doopravdy?" },
     lede: "Cenu navrhuji podle skutečných prodejů v lokalitě, ne podle inzerátů. První schůzka je nezávazná.",
-    sampleMessage: "Dobrý den, zajímá mě, za kolik by šel prodat náš dům v Brně. Kdy byste se mohl přijít podívat?",
+    sampleMessage: "Dobrý den, zajímá mě, za kolik by šel prodat náš dům v Boskovicích. Kdy byste se mohl přijít podívat?",
   },
 ];
 
 export const sections = {
   about: {
     id: "o-mne", nav: "O mně", eyebrow: "O mně",
-    lede: "Jsem realitní makléř OK REAL ESTATE v Brně. Prodej, koupi i pronájem vedu od první schůzky po předání klíčů, prohlídky dělám sám a voláte pořád stejnému člověku.",
+    lede: "Jsem realitní makléř OK REAL ESTATE a pracuji v Brně, na Blanensku a Boskovicku. Prodej, koupi i pronájem vedu od první schůzky po předání klíčů, prohlídky dělám sám a voláte pořád stejnému člověku.",
     note: "Za mnou stojí skupina OK HOLDING: finanční poradci, pojištění i právní servis. Hypotéku, úschovu a smlouvy tak vyřešíme na jednom místě.",
   },
   services: { id: "sluzby", nav: "Služby", eyebrow: "S čím pomůžu", title: { pre: "Celý obchod", highlight: "na jedné adrese" } },
@@ -167,7 +173,7 @@ export const formCopy = {
     name: { label: "Jméno a příjmení" },
     phone: { label: "Telefon" },
     email: { label: "E-mail (nepovinné)" },
-    location: { label: "Lokalita a typ nemovitosti", placeholder: "např. byt 3+kk, Brno-Žabovřesky" },
+    location: { label: "Lokalita a typ nemovitosti", placeholder: "např. rodinný dům, Blansko" },
     message: { label: "Zpráva", placeholder: "Kdy se vám hodí zavolat, co potřebujete vyřešit…" },
   },
   submit: "Odeslat poptávku",
@@ -199,6 +205,7 @@ export const ui = {
   inquire: "Poptat",
   saveContact: "Uložit do kontaktů",
   showOnMap: "Zobrazit na mapě",
+  areasLabel: "Působím",
   mapTitle: "Mapa pobočky",
   menu: "Menu",
   tabsLabel: "Co potřebujete",

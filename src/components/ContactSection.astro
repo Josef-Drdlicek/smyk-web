@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import SectionHead from "./SectionHead.astro";
-import { contact, formCopy, paths, sections, ui } from "../data/site";
+import { contact, formCopy, paths, sections, serviceAreas, ui } from "../data/site";
 import { mailtoHref, mapHref, officeAddress, smsHref, telHref } from "../lib/contact";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -31,6 +31,7 @@ const sample = paths[0].sampleMessage;
         <strong>{contact.office.label}</strong><br />
         {officeAddress(contact)}<br />
         <a href={mapHref(contact)} target="_blank" rel="noopener">{ui.showOnMap}</a>
+        <p class="areas"><strong>{ui.areasLabel}:</strong> {serviceAreas.join(", ")} a okolí</p>
       </div>
       <button class="btn btn-secondary btn-sm" type="button" data-vcard><Icon name="user" />{ui.saveContact}</button>
     </div>
@@ -78,6 +79,7 @@ const sample = paths[0].sampleMessage;
 
   .office { margin: 32px 0 20px; color: var(--muted); font-size: 15px; }
   .office strong { color: var(--fg); }
+  .areas { margin: 12px 0 0; }
   .office a { color: var(--accent); font-weight: 700; }
 
   .form { display: grid; gap: 18px; padding: 36px; background: var(--light); }
