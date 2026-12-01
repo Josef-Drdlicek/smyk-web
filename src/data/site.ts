@@ -76,6 +76,9 @@ export const brand = {
 /** Towns the broker covers; drives the copy, meta tags and the schema.org areaServed list. */
 export const serviceAreas = ["Brno", "Blansko", "Boskovice"];
 
+/** Footer credit for the studio that built the site. */
+export const credit = { label: "Web vytvořil", name: "zapniweb.cz", url: "https://www.zapniweb.cz/" };
+
 export const seo = {
   /** Canonical origin; keep in sync with the custom domain on Cloudflare. */
   siteUrl: "https://jansmejkalreality.cz",
