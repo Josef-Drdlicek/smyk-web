@@ -28,7 +28,7 @@ const sample = paths[0].sampleMessage;
       </div>
 
       <div class="office">
-        <strong>{contact.office.label}</strong><br />
+        <strong>{contact.office.label}</strong>{contact.office.building && ` (${contact.office.building})`}<br />
         {officeAddress(contact)}<br />
         <a href={mapHref(contact)} target="_blank" rel="noopener">{ui.showOnMap}</a>
         <p class="areas"><strong>{ui.areasLabel}:</strong> {serviceAreas.join(", ")} a okolí</p>

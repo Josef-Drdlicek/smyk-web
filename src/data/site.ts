@@ -12,7 +12,7 @@ export interface Contact {
   phone: string;
   email: string;
   web: string;
-  office: { label: string; street: string; zip: string; city: string; country: string };
+  office: { label: string; building?: string; street: string; zip: string; city: string; country: string };
   legal: { address: string; ico: string };
   replyNote: string;
   /** Portrait under public/, e.g. "/jan-smejkal.jpg". Shown in the "O mně" section once set. */
@@ -54,7 +54,7 @@ export const contact: Contact = {
   phone: "+420 606 153 573",
   email: "jan.smejkal@okrealestate.cz",
   web: "https://www.okrealestate.cz/",
-  office: { label: "Pobočka Brno", street: "Jihlavská 796/7a", zip: "612 00", city: "Brno", country: "Česká republika" },
+  office: { label: "Kancelář Boskovice", building: "budova Faberka", street: "Kpt. Jaroše 103/23", zip: "680 01", city: "Boskovice", country: "Česká republika" },
   legal: { address: "Mánesova 3014/16, 612 00 Brno", ico: "09752773" },
   replyNote: "Odpovídám týž den",
 };

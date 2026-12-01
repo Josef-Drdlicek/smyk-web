@@ -17,7 +17,7 @@ const jsonLd = {
   parentOrganization: { "@type": "Organization", name: contact.company, url: contact.web },
   address: {
     "@type": "PostalAddress",
-    streetAddress: contact.office.street,
+    streetAddress: contact.office.building ? `${contact.office.street} (${contact.office.building})` : contact.office.street,
     postalCode: contact.office.zip,
     addressLocality: contact.office.city,
     addressRegion: "Jihomoravský kraj",
