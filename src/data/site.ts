@@ -166,16 +166,24 @@ export const formCopy = {
   fields: {
     name: { label: "Jméno a příjmení" },
     phone: { label: "Telefon" },
+    email: { label: "E-mail (nepovinné)" },
     location: { label: "Lokalita a typ nemovitosti", placeholder: "např. byt 3+kk, Brno-Žabovřesky" },
     message: { label: "Zpráva", placeholder: "Kdy se vám hodí zavolat, co potřebujete vyřešit…" },
   },
-  submit: `Připravit zprávu pro ${contact.nameForms.accusative}`,
-  note: "Otevře se váš e-mail s vyplněnou zprávou, stačí ji odeslat. Údaje použiji jen k tomu, abych se vám ozval.",
+  submit: "Odeslat poptávku",
+  note: "Zpráva přijde přímo mně a ozvu se vám ještě týž den. Údaje použiji jen k tomu, abych se vám ozval.",
   subjectPrefix: "Poptávka z webu: ",
-  emailBody: (q: { type: string; name: string; phone: string; location: string; message: string }) =>
-    `Dobrý den,\n\nmám zájem o ${q.type}.\nLokalita / nemovitost: ${q.location || "-"}\n\n${q.message}\n\n${q.name}\n${q.phone}`,
   missingFields: "Vyplňte prosím jméno a telefon, ať vám můžu zavolat.",
-  sent: `Zpráva je připravená ve vašem e-mailu. Pokud se neotevřel, zavolejte na ${contact.phone}.`,
+  sending: "Odesílám…",
+  sent: "Děkuji, zpráva dorazila. Ozvu se vám co nejdřív.",
+  failed: `Odeslání se nepovedlo. Zavolejte mi prosím na ${contact.phone}.`,
+};
+
+/** Web3Forms delivers submissions to the inbox tied to this key. The key is public by design. */
+export const formService = {
+  endpoint: "https://api.web3forms.com/submit",
+  accessKey: "a600dd8c-4aef-4b3d-aa8f-eeedca1623aa",
+  fromName: "Web jansmejkalreality.cz",
 };
 
 export const ui = {

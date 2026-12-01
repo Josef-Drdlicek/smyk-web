@@ -49,8 +49,11 @@ const sample = paths[0].sampleMessage;
         <label>{fields.name.label}<input name="jmeno" autocomplete="name" required /></label>
         <label>{fields.phone.label}<input name="telefon" type="tel" autocomplete="tel" required /></label>
       </div>
+      <label>{fields.email.label}<input name="email" type="email" autocomplete="email" /></label>
       <label>{fields.location.label}<input name="lokalita" placeholder={fields.location.placeholder} /></label>
       <label>{fields.message.label}<textarea name="zprava" placeholder={fields.message.placeholder}></textarea></label>
+      <!-- Honeypot: hidden from people, bots fill it and Web3Forms drops the submission. -->
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button class="btn btn-primary" type="submit">{formCopy.submit}<Icon name="arrow" /></button>
       <p class="note">{formCopy.note}</p>
       <p class="form-status" data-form-status role="status" hidden></p>
@@ -90,6 +93,8 @@ const sample = paths[0].sampleMessage;
   .chips label { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--surface); font-size: 14px; cursor: pointer; }
   .chips input:checked + label { background: var(--fg); border-color: var(--fg); color: #fff; }
   .chips input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hp { display: none; }
+  .form .btn:disabled { opacity: .6; cursor: wait; }
   .note { font-size: 13px; color: var(--muted); margin: 0; }
   .form-status { font-size: 14px; color: var(--accent); font-weight: 700; margin: 0; }
   @media (max-width: 960px) { .contact-in { grid-template-columns: 1fr; gap: 48px; } }
