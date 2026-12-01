@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <strong>{contact.company}</strong>
+      <a href={contact.web} target="_blank" rel="noopener"><img class="logo" src="/logo-ok-real-estate-white.png" alt={contact.company} width="801" height="240" loading="lazy" /></a>
       <p>{contact.legal.address}<br />IČO {contact.legal.ico}</p>
       <div class="links">
         <a class="tnum" href={telHref(contact.phone)}><Icon name="phone" />{contact.phone}</a>
@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
 <style>
   .foot { background: var(--dark); color: rgba(255, 255, 255, .78); font-size: 14px; }
   .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; padding-block: 52px; }
-  .foot strong { color: #fff; }
+  .logo { display: block; width: 180px; height: auto; margin-bottom: 14px; }
   .foot p { margin: 6px 0 0; }
   .foot a { color: #fff; text-decoration: none; }
   .foot a:hover { color: rgba(255, 255, 255, .7); }
