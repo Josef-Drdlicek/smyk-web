@@ -13,23 +13,23 @@ const readInquiry = (f: HTMLFormElement): Inquiry => {
 
 /** Sends the inquiry to Web3Forms, which forwards it by e-mail. */
 async function send(q: Inquiry) {
-  const res = await fetch(formService.endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: formService.accessKey,
-      subject: formCopy.subjectPrefix + q.type,
-      from_name: formService.fromName,
-      botcheck: q.botcheck,
-      // Web3Forms uses "email" as the reply-to address, so only send it when filled in.
-      ...(q.email && { email: q.email }),
-      "Zájem o": q.type,
-      "Jméno": q.name,
-      "Telefon": q.phone,
-      "Lokalita": q.location || "-",
-      "Zpráva": q.message || "-",
-    }),
-  });
+  const fields: Record<string, string> = {
+    access_key: formService.accessKey,
+    subject: formCopy.subjectPrefix + q.type,
+    from_name: formService.fromName,
+    "Zájem o": q.type,
+    "Jméno": q.name,
+    "Telefon": q.phone,
+    "Lokalita": q.location || "-",
+    "Zpráva": q.message || "-",
+  };
+  // Web3Forms uses "email" as the reply-to address, so only send it when filled in.
+  if (q.email) fields.email = q.email;
+  if (q.botcheck) fields.botcheck = "on";
+  const body = new FormData();
+  for (const [k, v] of Object.entries(fields)) body.append(k, v);
+  // FormData keeps this a "simple" CORS request, so the browser skips the preflight.
+  const res = await fetch(formService.endpoint, { method: "POST", headers: { Accept: "application/json" }, body });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
 }
