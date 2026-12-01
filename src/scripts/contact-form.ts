@@ -17,11 +17,12 @@ async function send(q: Inquiry) {
     access_key: formService.accessKey,
     subject: formCopy.subjectPrefix + q.type,
     from_name: formService.fromName,
-    "Zájem o": q.type,
-    "Jméno": q.name,
-    "Telefon": q.phone,
-    "Lokalita": q.location || "-",
-    "Zpráva": q.message || "-",
+    // Keys must stay ASCII: Web3Forms mangles non-ASCII multipart field names (values are fine).
+    name: q.name,
+    phone: q.phone,
+    Typ: q.type,
+    Lokalita: q.location || "-",
+    message: q.message || "-",
   };
   // Web3Forms uses "email" as the reply-to address, so only send it when filled in.
   if (q.email) fields.email = q.email;
