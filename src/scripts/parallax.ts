@@ -10,7 +10,7 @@ export function initParallax(speed = 0.35) {
     const y = window.scrollY;
     // Only the hero is above the fold, so stop work once it has scrolled away.
     if (y > window.innerHeight * 1.2) return;
-    for (const el of layers) el.style.transform = `translate3d(0, ${y * speed}px, 0) scale(1.05)`;
+    for (const el of layers) el.style.transform = `translate3d(0, ${y * speed}px, 0)`;
   };
   addEventListener("scroll", () => {
     if (!queued) { queued = true; requestAnimationFrame(update); }
