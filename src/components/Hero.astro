@@ -6,11 +6,12 @@ import { telHref } from "../lib/contact";
 
 // The first path is the server-rendered default; scripts/path-tabs.ts swaps fields marked data-field.
 const p = paths[0];
-const bg = brand.heroImage ? `background-image:url(${brand.heroImage})` : undefined;
 ---
-<section class:list={["hero", { "no-photo": !brand.heroImage }]} id="hero" style={bg}
+<section class:list={["hero", { "no-photo": !brand.heroImage }]} id="hero"
   role="tabpanel" aria-labelledby={`tab-${p.id}`}>
-  {!brand.heroImage && <HouseIllustration />}
+  {brand.heroImage
+    ? <div class="hero-bg" data-parallax aria-hidden="true" style={`background-image:url(${brand.heroImage})`}></div>
+    : <HouseIllustration />}
   <div class="hero-in">
     <div class="kicker">{brand.eyebrow}</div>
     <div class="tabs" role="tablist" aria-label={ui.tabsLabel}>
@@ -35,7 +36,9 @@ const bg = brand.heroImage ? `background-image:url(${brand.heroImage})` : undefi
 
 <style>
   .hero { position: relative; isolation: isolate; min-height: max(640px, 100svh); display: flex; flex-direction: column; justify-content: center;
-    padding: calc(var(--header-h) + 40px) 0 120px; color: #fff; background: #1b1d1b center / cover no-repeat; }
+    padding: calc(var(--header-h) + 40px) 0 120px; color: #fff; background: #1b1d1b; overflow: hidden; }
+  /* Moved down by scripts/parallax.ts so it trails the page scroll; overflow:hidden clips the overhang. */
+  .hero-bg { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; will-change: transform; }
   /* Same layered shade as the reference: dark band under the header + left-side fade for legible copy. */
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -77,5 +80,7 @@ const bg = brand.heroImage ? `background-image:url(${brand.heroImage})` : undefi
 
 <script>
   import { initPathTabs } from "../scripts/path-tabs";
+  import { initParallax } from "../scripts/parallax";
   initPathTabs();
+  initParallax();
 </script>

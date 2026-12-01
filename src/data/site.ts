@@ -69,7 +69,8 @@ export const brand = {
    * Full-screen hero background under public/, ideally a wide landscape shot (min. 2400 px wide, WebP).
    * Until set, the hero falls back to a dark gradient with a line drawing.
    */
-  heroImage: undefined as string | undefined,
+  // AI-generated (Gemini); upscale or regenerate if it looks soft on large screens.
+  heroImage: "/hero.webp" as string | undefined,
 };
 
 export const seo = {
