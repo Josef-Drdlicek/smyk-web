@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import SectionHead from "./SectionHead.astro";
-import { contact, formCopy, paths, sections, serviceAreas, ui } from "../data/site";
+import { contact, formCopy, fullName, paths, sections, serviceAreas, ui } from "../data/site";
 import { mailtoHref, mapHref, officeAddress, smsHref, telHref } from "../lib/contact";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -10,32 +10,37 @@ const { fields } = formCopy;
 const sample = paths[0].sampleMessage;
 ---
 <section class="sec" id={sections.contact.id}>
-  <div class="wrap contact-in">
-    <div>
-      <SectionHead section={sections.contact} align="start" />
-      <div class="big-links">
-        <a class="tnum" href={telHref(contact.phone)}>{contact.phone}</a>
-        <a href={mailtoHref(contact.email)}>{contact.email}</a>
-      </div>
-
-      <div class="msg-card reveal">
-        <div class="msg-head"><span class="kicker">{ui.messageHint}</span><small>{contact.replyNote}</small></div>
-        <p class="msg" data-field="sampleMessage" data-swap>{sample}</p>
-        <div class="msg-actions">
-          <a class="btn btn-primary btn-sm" data-sms href={smsHref(contact.phone, sample)}><Icon name="chat" />{ui.sendSms}</a>
-          <button class="btn btn-secondary btn-sm" type="button" data-copy-field="sampleMessage" data-copied-label={ui.copied}><Icon name="copy" /><span>{ui.copyMessage}</span></button>
+  <div class="wrap">
+    <SectionHead section={sections.contact} align="start" />
+    <div class="contact-in">
+    <!-- Agent card: dark so the studio portrait's black backdrop runs straight into it. -->
+    <aside class="agent reveal">
+      {contact.contactPhoto && (
+        <div class="agent-photo"><img src={contact.contactPhoto} alt={fullName} width="880" height="1100" loading="lazy" /></div>
+      )}
+      <div class="agent-body">
+        <div>
+          <h3 class="upper agent-name">{fullName}</h3>
+          <p class="agent-role">{contact.role} · OK REAL ESTATE</p>
+        </div>
+        <ul class="agent-links" role="list">
+          <li><Icon name="phone" /><a class="tnum" href={telHref(contact.phone)}>{contact.phone}</a></li>
+          <li><Icon name="mail" /><a href={mailtoHref(contact.email)}>{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</a></li>
+        </ul>
+        <p class="reply"><span class="dot" aria-hidden="true"></span>{contact.replyNote}</p>
+        <div class="agent-actions">
+          <a class="btn btn-primary btn-sm" href={telHref(contact.phone)}><Icon name="phone" />{ui.callCta}</a>
+          <button class="btn btn-ghost btn-sm" type="button" data-vcard><Icon name="user" />{ui.saveContact}</button>
+        </div>
+        <div class="office">
+          <strong>{contact.office.label}</strong>{contact.office.building && ` (${contact.office.building})`}<br />
+          {officeAddress(contact)} · <a href={mapHref(contact)} target="_blank" rel="noopener">{ui.showOnMap}</a>
+          <p class="areas"><strong>{ui.areasLabel}:</strong> {serviceAreas.join(", ")} a okolí</p>
         </div>
       </div>
+    </aside>
 
-      <div class="office">
-        <strong>{contact.office.label}</strong>{contact.office.building && ` (${contact.office.building})`}<br />
-        {officeAddress(contact)}<br />
-        <a href={mapHref(contact)} target="_blank" rel="noopener">{ui.showOnMap}</a>
-        <p class="areas"><strong>{ui.areasLabel}:</strong> {serviceAreas.join(", ")} a okolí</p>
-      </div>
-      <button class="btn btn-secondary btn-sm" type="button" data-vcard><Icon name="user" />{ui.saveContact}</button>
-    </div>
-
+    <div class="side">
     <form class="form reveal" data-contact-form novalidate>
       <fieldset class="chips">
         <legend>{formCopy.typeLegend}</legend>
@@ -59,33 +64,57 @@ const sample = paths[0].sampleMessage;
       <p class="note">{formCopy.note}</p>
       <p class="form-status" data-form-status role="status" hidden></p>
     </form>
+
+    <div class="msg-card reveal">
+      <div class="kicker">{ui.messageHint}</div>
+      <p class="msg" data-field="sampleMessage" data-swap>{sample}</p>
+      <div class="msg-actions">
+        <a class="btn btn-secondary btn-sm" data-sms href={smsHref(contact.phone, sample)}><Icon name="chat" />{ui.sendSms}</a>
+        <button class="btn btn-secondary btn-sm" type="button" data-copy-field="sampleMessage" data-copied-label={ui.copied}><Icon name="copy" /><span>{ui.copyMessage}</span></button>
+      </div>
+    </div>
+    </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .contact-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: start; }
-  .contact-in :global(.sec-head) { margin-bottom: 32px; }
-  .big-links { display: grid; gap: 4px; }
-  .big-links a { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; }
-  .big-links a:hover { color: var(--accent); }
+  /* Narrow measure keeps the heading on three balanced lines: "Ozvěte se. / První schůzka / je nezávazná." */
+  .wrap > :global(.sec-head .h2) { max-width: 14ch; }
+  .contact-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
 
-  .msg-card { margin-top: 36px; padding: 24px; background: var(--light); display: grid; gap: 14px; }
-  .msg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .msg-head small { color: var(--muted); font-size: 13px; }
-  .msg { margin: 0; padding: 14px 16px; border-radius: 4px 16px 16px 16px; background: var(--surface); font-size: 15px; line-height: 1.55; }
+  /* #070b0a matches the near-black studio backdrop of the portrait, so photo and card read as one surface. */
+  .agent { border-radius: var(--radius); background: #070b0a; color: #fff; overflow: hidden; }
+  .agent-photo { position: relative; }
+  .agent-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 0; }
+  .agent-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to bottom, rgba(7,11,10,0), #070b0a); }
+  .agent-body { position: relative; display: grid; gap: 22px; padding: 0 36px 36px; margin-top: -56px; }
+  .agent-name { font-size: clamp(26px, 2.6vw, 34px); }
+  .agent-role { margin: 8px 0 0; color: rgba(255,255,255,.65); font-size: 15px; }
+  .agent-links { list-style: none; margin: 0; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 10px; }
+  .agent-links li { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .agent-links :global(svg) { width: 20px; height: 20px; flex: none; color: rgba(255,255,255,.55); }
+  .agent-links a { font-size: clamp(19px, 1.9vw, 24px); font-weight: 800; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; }
+  .agent-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .reply { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: rgba(255,255,255,.75); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 0 4px rgba(62,207,142,.18); }
+  .agent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .office { padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.65); font-size: 14px; line-height: 1.6; }
+  .office strong { color: #fff; }
+  .office a { color: #fff; font-weight: 700; }
+  .areas { margin: 8px 0 0; }
+
+  .side { display: grid; gap: 24px; }
+  .msg-card { border-radius: var(--radius); padding: 28px 36px; border: 1px solid var(--line); display: grid; gap: 14px; }
+  .msg { margin: 0; padding: 14px 16px; border-radius: 4px 16px 16px 16px; background: var(--light); font-size: 15px; line-height: 1.55; }
   [data-swap] { transition: opacity .2s ease; }
   [data-swap]:global(.out) { opacity: 0; }
   .msg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  .office { margin: 32px 0 20px; color: var(--muted); font-size: 15px; }
-  .office strong { color: var(--fg); }
-  .areas { margin: 12px 0 0; }
-  .office a { color: var(--accent); font-weight: 700; }
-
-  .form { display: grid; gap: 18px; padding: 36px; background: var(--light); }
+  .form { border-radius: var(--radius); display: grid; gap: 18px; padding: 36px; background: var(--light); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; min-width: 0; }
-  .form input, .form textarea { font: 400 16px var(--font); color: var(--fg); background: var(--surface); border: 1px solid var(--line-2); border-radius: 4px; padding: 12px 14px; width: 100%; min-height: 48px; }
+  .form input, .form textarea { font: 400 16px var(--font); color: var(--fg); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-sm); padding: 12px 14px; width: 100%; min-height: 48px; }
   .form input:focus, .form textarea:focus { outline: none; border-color: var(--fg); box-shadow: 0 0 0 3px rgba(0, 0, 0, .08); }
   .form textarea { min-height: 120px; resize: vertical; }
   .form .btn { justify-self: start; }
@@ -99,10 +128,16 @@ const sample = paths[0].sampleMessage;
   .form .btn:disabled { opacity: .6; cursor: wait; }
   .note { font-size: 13px; color: var(--muted); margin: 0; }
   .form-status { font-size: 14px; color: var(--accent); font-weight: 700; margin: 0; }
-  @media (max-width: 960px) { .contact-in { grid-template-columns: 1fr; gap: 48px; } }
+  @media (max-width: 960px) { .contact-in { grid-template-columns: 1fr; gap: 32px; } .agent-photo img { aspect-ratio: 4 / 3; } }
   @media (max-width: 720px) {
     .row2 { grid-template-columns: 1fr; }
     .form { padding: 24px 16px; margin-inline: -16px; }
+    /* Edge-to-edge on phones, so corners would just clip against the screen edge. */
+    .agent, .form { border-radius: 0; }
+    .agent { margin-inline: -16px; }
+    .agent-photo img { aspect-ratio: 1 / 1; }
+    .agent-body { padding: 0 20px 28px; }
+    .msg-card { padding: 24px 20px; }
     .form .btn { justify-self: stretch; white-space: normal; }
   }
 </style>

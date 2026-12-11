@@ -1,5 +1,5 @@
 /* Modern monochrome look modelled on naturanest.cz: full-bleed photo hero, black and white with a warm
-   light grey, uppercase extra-bold headings, pill buttons, square cards. OK REAL ESTATE green is the one accent. */
+   light grey, uppercase extra-bold headings, pill buttons, softly rounded cards and photos (--radius). OK REAL ESTATE green is the one accent. */
 :root {
   --bg: #ffffff;
   --light: #f2f3ed;           /* warm light grey for alternating sections */
@@ -15,16 +15,19 @@
   --font: "Nunito Sans Variable", "Nunito Sans", Arial, Helvetica, sans-serif;
   --header-h: 86px;
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, .22);
+  --radius: 14px;             /* cards, photos, form panels */
+  --radius-sm: 8px;           /* inputs */
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; overflow-x: clip; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font: 400 16px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;           /* hidden alone does not stop sideways panning on iOS Safari */
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }

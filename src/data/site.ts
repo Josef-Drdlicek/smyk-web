@@ -17,6 +17,8 @@ export interface Contact {
   replyNote: string;
   /** Portrait under public/, e.g. "/jan-smejkal.jpg". Shown in the "O mně" section once set. */
   photo?: string;
+  /** Second portrait, shown next to the phone and e-mail in the contact section. */
+  contactPhoto?: string;
 }
 
 export type FormType = "prodej" | "koupi" | "pronájem" | "ocenění";
@@ -57,6 +59,8 @@ export const contact: Contact = {
   office: { label: "Kancelář Boskovice", building: "budova Faberka", street: "Kpt. Jaroše 103/23", zip: "680 01", city: "Boskovice", country: "Česká republika" },
   legal: { address: "Mánesova 3014/16, 612 00 Brno", ico: "09752773" },
   replyNote: "Odpovídám týž den",
+  photo: "/jan-smejkal.webp",
+  contactPhoto: "/jan-smejkal-kontakt.webp",
 };
 
 export const fullName = `${contact.firstName} ${contact.lastName}`;
@@ -69,7 +73,7 @@ export const brand = {
    * Full-screen hero background under public/, ideally a wide landscape shot (min. 2400 px wide, WebP).
    * Until set, the hero falls back to a dark gradient with a line drawing.
    */
-  // AI-generated (Gemini); upscale or regenerate if it looks soft on large screens.
+  // AI-generated night render of a single-storey house.
   heroImage: "/hero.webp" as string | undefined,
 };
 

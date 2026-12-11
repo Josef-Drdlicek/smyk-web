@@ -39,8 +39,11 @@ const p = paths[0];
     padding: calc(var(--header-h) + 40px) 0 120px; color: #fff; background: #1b1d1b; overflow: hidden; }
   /* Moved down by scripts/parallax.ts so it trails the page scroll; overflow:hidden clips the overhang. */
   .hero-bg { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; will-change: transform;
-    /* The render is lit like a showroom; a touch less exposure keeps it from competing with the copy. */
-    filter: brightness(.88) saturate(.95); }
+    /* Night render, already dark: only a slight saturation trim so the warm lights do not compete with the copy. */
+    filter: saturate(.95); }
+  /* Soft warm lift from the right so the house side of the night render does not sink into black. */
+  .hero-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: linear-gradient(to left, rgba(255, 236, 214, .22) 0%, rgba(255, 236, 214, .1) 30%, rgba(255, 236, 214, 0) 60%); }
   /* Dark band under the header + a soft vignette behind the copy so white text stays legible over the bright white facade. */
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -71,12 +74,20 @@ const p = paths[0];
   .checks :global(svg) { width: 16px; height: 16px; flex: none; }
 
   @media (max-width: 720px) {
-    .hero { min-height: 100svh; padding: calc(72px + 32px) 0 32px; justify-content: flex-end; }
-    .hero::before { background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.55) 100%); }
-    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
-    .tabs::-webkit-scrollbar { display: none; }
+    /* Phones: the photo sits as a band at the top and fades into a solid panel that carries the copy,
+       so the house stays visible instead of being buried under text. */
+    .hero { min-height: auto; padding: calc(72px + 250px) 0 40px; justify-content: flex-start; background: #0a0d0c; }
+    .hero-bg { inset: 0 0 auto 0; height: 500px; background-position: 68% center; }
+    .hero::before { background: linear-gradient(to bottom, rgba(10,13,12,.6) 0, rgba(10,13,12,0) 110px, rgba(10,13,12,0) 220px, rgba(10,13,12,.85) 380px, #0a0d0c 500px); }
+    .hero-in { width: auto; margin: 0 16px; }
+    /* 2x2 grid instead of a sideways scroller: a row wider than the screen let the page pan sideways. */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 22px; }
+    .tab { white-space: normal; background: rgba(255,255,255,.06); }
+    .hero-h { font-size: clamp(30px, 8.6vw, 38px); }
+    .lede { margin-top: 16px; font-size: 16px; }
+    .cta { margin-top: 26px; }
     .cta .btn { flex: 1 1 auto; }
-    .checks { position: static; flex-direction: column; gap: 6px; margin: 28px 0 0 16px; font-size: 13px; }
+    .checks { position: static; flex-direction: column; gap: 8px; margin: 28px 16px 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; opacity: .85; }
     .no-photo :global(.house) { width: 80%; top: 14%; bottom: auto; }
   }
 </style>
